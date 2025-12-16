@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>fy2026</title>
+
+<style>
+body{
+  margin:0;height:100vh;overflow:hidden;
+  display:flex;justify-content:center;align-items:center;
+  background:linear-gradient(135deg,#ffd6e8,#d6f0ff);
+  font-family:Arial,sans-serif;
+}
+.card{
+  background:#fff;padding:26px;border-radius:22px;
+  text-align:center;width:320px;z-index:10;
+}
+button{
+  margin-top:10px;padding:12px 22px;border:none;
+  border-radius:25px;background:#ff6fae;color:#fff;font-size:14px;
+}
+button.mystery{ background:#6c63ff; } /* tombol misterius */
+.flower{
+  position:fixed;top:-40px;font-size:22px;
+  animation:fall linear forwards;pointer-events:none;
+}
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(360deg);opacity:.9;}
+}
+.heart{
+  position:fixed;bottom:20px;font-size:26px;
+  animation:rise 2s linear forwards;pointer-events:none;
+}
+@keyframes rise{
+  to{transform:translateY(-160px);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <p><b>Happy New Year, Aulya!! 🎉</b></p>
+  <p>
+    May 2026 and the years ahead<br>
+    be better than ever ✨
+  </p>
+
+  <button id="loveBtn">Touch this 💖</button><br>
+  <button id="musicBtn">Play Music 🎶</button><br>
+  <button id="mysteryBtn" class="mystery">Jangan klik ini 🤫</button>
+
+  <p style="font-size:12px;color:#888;margin-top:15px;">
+    From Haykal
+  </p>
+</div>
+
+<!-- Audio -->
+<audio id="mainMusic" src="music.mp3"></audio>
+<audio id="funMusic"  src="fy.mp3"></audio>
+
+<script>
+// 🌸 bunga jatuh otomatis
+function createFlower(){
+  const f=document.createElement("div");
+  f.className="flower"; f.innerText="🌸";
+  f.style.left=Math.random()*100+"vw";
+  f.style.animationDuration=(4+Math.random()*3)+"s";
+  document.body.appendChild(f);
+  setTimeout(()=>f.remove(),8000);
+}
+setInterval(createFlower,400);
+
+// ❤️ love
+document.getElementById("loveBtn").addEventListener("click",()=>{
+  for(let i=0;i<5;i++){
+    const h=document.createElement("div");
+    h.className="heart"; h.innerText="💖";
+    h.style.left=Math.random()*90+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),2000);
+  }
+});
+
+// 🎶 musik utama
+const mainMusic=document.getElementById("mainMusic");
+document.getElementById("musicBtn").addEventListener("click",()=>{
+  mainMusic.play();
+});
+
+// 🤫 tombol misterius (lagu lucu)
+const funMusic=document.getElementById("funMusic");
+document.getElementById("mysteryBtn").addEventListener("click",()=>{
+  funMusic.currentTime=0;
+  funMusic.play();
+  alert("Kan dibilang jangan klik 😆");
+});
+</script>
+
+</body>
+</html>
